@@ -7,13 +7,10 @@
     <meta name="description" content="Explore verified coupon codes, free game redeem codes, digital gift card vouchers, in-game currency rewards, and subscription promo codes on Xevro Deals.">
     <meta name="robots" content="index, follow">
     
-    <!-- Open Graph / Social Meta -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Verified Promo Codes, Free Game Redeem Codes &amp; Online Deals – Xevro Hub">
-    <meta property="og:description" content="Daily updated directory for working promo codes, free game keys, redeem codes, and subscription discounts.">
-    <meta property="og:url" content="https://xevro.i247.site/">
-
-    <!-- Structured Data (JSON-LD) for Search Engines -->
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -33,10 +30,25 @@
             --bg: #f8fafc;
             --card-bg: #ffffff;
             --text-main: #0f172a;
-            --text-muted: #475569;
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
+            --text-muted: #64748b;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-light: rgba(79, 70, 229, 0.1);
             --border: #e2e8f0;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #6366f1;
+            --primary-hover: #818cf8;
+            --primary-light: rgba(99, 102, 241, 0.15);
+            --border: #334155;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
         }
 
         * {
@@ -46,212 +58,393 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: var(--bg);
             color: var(--text-main);
             line-height: 1.6;
-            padding: 2rem 1rem;
+            padding: 2.5rem 1rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
         .container {
-            max-width: 960px;
+            max-width: 1100px;
             margin: 0 auto;
+            width: 100%;
         }
 
+        /* Top Nav & Theme Toggle */
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 1.5rem;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--primary);
+        }
+
+        /* Header / Hero Section */
         header {
             text-align: center;
             margin-bottom: 3rem;
-            padding: 2rem 1.5rem;
-            background: var(--card-bg);
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, var(--card-bg) 0%, var(--primary-light) 100%);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #4f46e5, #06b6d4, #10b981);
         }
 
         h1 {
-            font-size: 1.85rem;
-            line-height: 1.3;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 800;
+            line-height: 1.25;
             margin-bottom: 1rem;
-            color: var(--text-main);
+            letter-spacing: -0.02em;
         }
 
         header p {
             color: var(--text-muted);
-            max-width: 720px;
+            max-width: 750px;
             margin: 0 auto;
-            font-size: 1.05rem;
+            font-size: 1.1rem;
         }
 
+        /* Search Bar */
+        .search-container {
+            margin: 2rem auto 0;
+            max-width: 500px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.9rem 1.25rem;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        /* Grid Layout */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 3rem;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.75rem;
+            margin-bottom: 3.5rem;
         }
 
         .card {
             background: var(--card-bg);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem;
+            border-radius: 20px;
+            padding: 2rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
         }
 
         .card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+            transform: translateY(-6px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 30px -10px rgba(79, 70, 229, 0.15);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 1.25rem;
         }
 
         .card h2 {
-            font-size: 1.2rem;
+            font-size: 1.25rem;
+            font-weight: 700;
             margin-bottom: 0.75rem;
-            color: var(--text-main);
+            letter-spacing: -0.01em;
         }
 
         .card p {
             color: var(--text-muted);
             font-size: 0.95rem;
-            margin-bottom: 1.25rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
         }
 
         .btn {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
             text-decoration: none;
             background-color: var(--primary);
             color: #ffffff;
-            padding: 0.6rem 1rem;
-            border-radius: 8px;
-            font-weight: 500;
-            font-size: 0.92rem;
-            text-align: center;
-            transition: background-color 0.2s ease;
+            padding: 0.75rem 1.25rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
         }
 
         .btn:hover {
             background-color: var(--primary-hover);
+            transform: scale(1.02);
         }
 
+        /* Benefits Section */
         .benefits {
             background: var(--card-bg);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 2rem;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
         }
 
         .benefits h2 {
-            font-size: 1.35rem;
-            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
         }
 
         .benefits ul {
             list-style: none;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
         }
 
         .benefits li {
             color: var(--text-muted);
             font-size: 0.95rem;
+            background: var(--bg);
+            padding: 1.25rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
         }
 
         .benefits strong {
             color: var(--text-main);
+            display: block;
+            margin-bottom: 0.3rem;
+            font-size: 1.05rem;
         }
 
+        /* Footer */
         footer {
             text-align: center;
             color: var(--text-muted);
-            font-size: 0.9rem;
-            padding-top: 1rem;
+            font-size: 0.95rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
         }
 
         footer a {
             color: var(--primary);
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         footer a:hover {
             text-decoration: underline;
+        }
+
+        /* Hidden class for search filter */
+        .card.hidden {
+            display: none;
         }
     </style>
 </head>
 <body>
 
     <div class="container">
+        <!-- Theme Switcher -->
+        <div class="top-bar">
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+                <span id="themeIcon">🌙</span> <span id="themeText">Dark Mode</span>
+            </button>
+        </div>
+
         <header>
-            <h1>Verified Promo Codes, Free Game Redeem Codes &amp; Exclusive Online Deals</h1>
-            <p>Welcome to the official resource directory for <strong>Xevro Deals</strong>, your reliable destination for verified discounts, digital gift cards, and gaming rewards. Browse our regularly updated categories below to find active offers fast.</p>
+            <h1>Verified Promo Codes, Free Game Redeem Codes &amp; Exclusive Deals</h1>
+            <p>Welcome to the official resource hub for <strong>Xevro Deals</strong>. Explore our categorized directories below to access active vouchers, gaming keys, and daily discounts instantly.</p>
+            
+            <!-- Live Search Bar -->
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search categories (e.g., games, coupons, gift cards)..." onkeyup="filterCards()">
+            </div>
         </header>
 
-        <main class="grid">
-            <article class="card">
+        <main class="grid" id="cardGrid">
+            <article class="card" data-title="coupon codes deals online shopping e-commerce">
                 <div>
+                    <div class="card-icon">🛍️</div>
                     <h2>1. Online Shopping Discounts &amp; Promo Offers</h2>
-                    <p>Cut down your checkout total on popular e-commerce stores and software tools with daily tested vouchers, seasonal discounts, and limited-time promotional offers.</p>
+                    <p>Cut down your checkout total on popular e-commerce stores and software tools with daily tested vouchers, seasonal discounts, and promotional offers.</p>
                 </div>
-                <a href="https://xevro.i247.site/category/coupon-codes-deals/" class="btn">Browse Coupon Codes &amp; Deals</a>
+                <a href="https://xevro.i247.site/category/coupon-codes-deals/" class="btn">Browse Coupons &amp; Deals &rarr;</a>
             </article>
 
-            <article class="card">
+            <article class="card" data-title="free game codes gaming giveaways pc console mobile">
                 <div>
+                    <div class="card-icon">🎮</div>
                     <h2>2. Free Game Codes &amp; Gaming Giveaways</h2>
-                    <p>Stay ahead with the latest promotional giveaways and bonus rewards, featuring working keys, trial passes, and community drops across PC, console, and mobile titles.</p>
+                    <p>Stay ahead with the latest promotional giveaways and bonus rewards, featuring working keys, trial passes, and community drops across platforms.</p>
                 </div>
-                <a href="https://xevro.i247.site/category/free-game-codes/" class="btn">Explore Free Game Codes</a>
+                <a href="https://xevro.i247.site/category/free-game-codes/" class="btn">Explore Free Games &rarr;</a>
             </article>
 
-            <article class="card">
+            <article class="card" data-title="game redeem codes active skins character bundles xp">
                 <div>
+                    <div class="card-icon">🔑</div>
                     <h2>3. Active Game Redeem Codes</h2>
-                    <p>Never miss time-sensitive developer drops. Claim active alphanumeric codes for skins, character bundles, XP boosts, and special event rewards before they expire.</p>
+                    <p>Never miss time-sensitive developer drops. Claim active alphanumeric codes for skins, character bundles, XP boosts, and special event rewards.</p>
                 </div>
-                <a href="https://xevro.i247.site/category/game-redeem-codes/" class="btn">Claim Game Redeem Codes</a>
+                <a href="https://xevro.i247.site/category/game-redeem-codes/" class="btn">Claim Redeem Codes &rarr;</a>
             </article>
 
-            <article class="card">
+            <article class="card" data-title="digital gift card codes vouchers top-ups retail">
                 <div>
+                    <div class="card-icon">💳</div>
                     <h2>4. Digital Gift Card Codes &amp; Vouchers</h2>
-                    <p>Whether for personal top-ups or gifting a friend, track promotional giveaways, reward methods, and discounted digital vouchers for major gaming and retail platforms.</p>
+                    <p>Whether for personal top-ups or gifting a friend, track promotional giveaways, reward methods, and discounted digital vouchers for major platforms.</p>
                 </div>
-                <a href="https://xevro.i247.site/category/gift-card-codes/" class="btn">View Gift Card Codes</a>
+                <a href="https://xevro.i247.site/category/gift-card-codes/" class="btn">View Gift Cards &rarr;</a>
             </article>
 
-            <article class="card">
+            <article class="card" data-title="in-game currency top-up rewards gems coins uc virtual credits">
                 <div>
+                    <div class="card-icon">🪙</div>
                     <h2>5. In-Game Currency &amp; Top-Up Rewards</h2>
-                    <p>Need extra gems, coins, UC, or virtual credits to level up your gameplay? Discover legitimate promotional codes and bonus credit offers to maximize your budget.</p>
+                    <p>Need extra gems, coins, UC, or virtual credits to level up your gameplay? Discover legitimate promotional codes and bonus credit offers.</p>
                 </div>
-                <a href="https://xevro.i247.site/category/in-game-currency-codes/" class="btn">Get In-Game Currency Codes</a>
+                <a href="https://xevro.i247.site/category/in-game-currency-codes/" class="btn">Get In-Game Currency &rarr;</a>
             </article>
 
-            <article class="card">
+            <article class="card" data-title="streaming subscription promo codes vpn cloud storage trial">
                 <div>
+                    <div class="card-icon">🎬</div>
                     <h2>6. Streaming &amp; Subscription Promo Codes</h2>
-                    <p>Save money on recurring monthly bills for streaming platforms, VPNs, cloud storage, and productivity tools with extended free trials and renewal promo codes.</p>
+                    <p>Save money on recurring monthly bills for streaming platforms, VPNs, cloud storage, and productivity tools with extended free trials.</p>
                 </div>
-                <a href="https://xevro.i247.site/category/subscription-promo-codes/" class="btn">Find Subscription Promo Codes</a>
+                <a href="https://xevro.i247.site/category/subscription-promo-codes/" class="btn">Find Subscriptions &rarr;</a>
             </article>
         </main>
 
         <section class="benefits">
-            <h2>Why Use Xevro Deals?</h2>
+            <h2>Why Choose Xevro Hub?</h2>
             <ul>
-                <li><strong>Regularly Updated:</strong> Expired vouchers are filtered out so you only see working offers.</li>
-                <li><strong>Categorized for Speed:</strong> Jump straight to the exact type of code or discount you need.</li>
-                <li><strong>Free Access:</strong> No paywalls or complicated steps to view available promo codes.</li>
+                <li>
+                    <strong>⚡ Regularly Updated</strong>
+                    Expired vouchers are filtered out instantly so you only see active and working offers.
+                </li>
+                <li>
+                    <strong>🎯 Categorized for Speed</strong>
+                    Jump straight to the exact type of code, gift card, or discount you need without hassle.
+                </li>
+                <li>
+                    <strong>🔒 100% Free Access</strong>
+                    No paywalls, subscriptions, or complicated verification steps required to view codes.
+                </li>
             </ul>
         </section>
 
         <footer>
-            <p>Bookmark this directory or visit <a href="https://xevro.i247.site/">Xevro Deals</a> directly for daily updates.</p>
+            <p>Explore more live deals and updates directly at <a href="https://xevro.i247.site/">Xevro Deals</a>.</p>
         </footer>
     </div>
 
+    <!-- JavaScript for Live Search & Dark Mode -->
+    <script>
+        function filterCards() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.getElementsByClassName('card');
+
+            for (let i = 0; i < cards.length; i++) {
+                let title = cards[i].getAttribute('data-title');
+                let text = cards[i].innerText.toLowerCase();
+                if (title.includes(input) || text.includes(input)) {
+                    cards[i].classList.remove('hidden');
+                } else {
+                    cards[i].classList.add('hidden');
+                }
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('themeIcon');
+            const themeText = document.getElementById('themeText');
+
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.removeAttribute('data-theme');
+                themeIcon.innerText = '🌙';
+                themeText.innerText = 'Dark Mode';
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                themeIcon.innerText = '☀️';
+                themeText.innerText = 'Light Mode';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Load saved theme preference
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.getElementById('themeIcon').innerText = '☀️';
+            document.getElementById('themeText').innerText = 'Light Mode';
+        }
+    </script>
 </body>
 </html>
